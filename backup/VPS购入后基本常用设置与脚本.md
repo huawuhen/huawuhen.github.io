@@ -1,20 +1,23 @@
 # VPS测试
-## NodeQuality 首推
+## NodeQuality 大全
 ```
 bash <(curl -sL https://run.NodeQuality.com)
 ```
-
-### 解锁测试（第一步选只跨国平台)
-` bash <(curl -sL Media.Check.Place) `
+## TQ 侧重网络
+```
+bash <(curl -fsSL https://raw.githubusercontent.com/ibsgss/TcpQuality/main/runTcpQuality.sh)
+```
 
 # 基本设置
-## 设置时区
-` timedatectl set-timezone Asia/Shanghai `
 ## 基本软件安装
 ## lrzsz\htop
 ` apt-get update -y && apt-get install lrzsz -y && apt-get install htop -y && apt-get install curl -y && apt-get install vim -y `
 ## bbr加速
 ` bash <(curl -fsSL https://raw.githubusercontent.com/byJoey/Actions-bbr-v3/main/install.sh) `
+
+> **设置时区** 谨慎加入要在VPS上运行AI工具不推荐
+> ` timedatectl set-timezone Asia/Shanghai `
+
 ## 强烈更改SSH默认端口
 修改默认22为9022
 ```
@@ -38,7 +41,6 @@ sed -i 's/^#Port 22/Port 9022/' /etc/ssh/sshd_config
 `sudo systemctl restart ssh`
 **本机ssh登录VPS时携带生成的私钥即可无需密码**
 
- 
 
 ## 安装ufw防火墙
 `apt install ufw -y`
@@ -68,7 +70,7 @@ ufw allow from 1.1.1.1 to proto tcp any port 22 # 指定tcp协议
 ## 仅允许中国大陆IP访问ssh端口【强烈推荐】
 ` sudo apt install ipset `
 
-授权执行脚本：https://git.19940816.xyz/get_china_ip.sh
+授权执行脚本：[https://git.homwei.icu/get_china_ip.sh](https://git.homwei.icu/get_china_ip.sh)
 
 ```
 # 允许中国大陆 IP 访问你的服务（例如 SSH 端口 22，或者 Web 端口 80/443）
@@ -82,16 +84,8 @@ iptables -A INPUT -p tcp --dport 22 -j DROP
 
 更多vps安全设置[linuxdo服务器安全配置](https://linux.do/t/topic/267502)
 
-
-## bash美化（可选）
-在root目录下以root账户运行
-`git clone https://github.com/ohmybash/oh-my-bash.git ~/.oh-my-bash && cp ~/.oh-my-bash/templates/bashrc.osh-template ~/.bashrc && source ~/.bashrc`
-
-> 卸载
-> `~/uninstall_oh_my_bash`
-
-
 ---
+
 ## Docker安装
 ` curl -fsSL https://get.docker.com  | sh - `
 会自动安装 Docker Compose 组件，调用命令是：docker compose。
@@ -119,4 +113,13 @@ docker run -d --name dpanel --restart=always \
 ` bash <(curl -fsSL https://raw.githubusercontent.com/cshaizhihao/OU-SB/main/OU-SB.sh) `
 
 [reality目标域名](https://reality-domain-helper.vercel.app/)
+
+---
+
+### bash美化（可选）
+在root目录下以root账户运行
+`git clone https://github.com/ohmybash/oh-my-bash.git ~/.oh-my-bash && cp ~/.oh-my-bash/templates/bashrc.osh-template ~/.bashrc && source ~/.bashrc`
+
+> 卸载
+> `~/uninstall_oh_my_bash`
 

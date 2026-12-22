@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>花花部落格</title><link>https://19940816.xyz</link><description>花花的自留地</description><copyright>花花部落格</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://avatars.githubusercontent.com/u/19904710?v=4</url><title>avatar</title><link>https://19940816.xyz</link></image><lastBuildDate>Sat, 07 Nov 2026 02:35:13 +0000</lastBuildDate><managingEditor>花花部落格</managingEditor><ttl>60</ttl><webMaster>花花部落格</webMaster><item><title>docker 部署奇迹openMU服务端与中文客户端</title><link>https://19940816.xyz/post/docker%20-bu-shu-qi-ji-openMU-fu-wu-duan-yu-zhong-wen-ke-hu-duan.html</link><description>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>花花部落格</title><link>https://19940816.xyz</link><description>花花的自留地</description><copyright>花花部落格</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://avatars.githubusercontent.com/u/19904710?v=4</url><title>avatar</title><link>https://19940816.xyz</link></image><lastBuildDate>Tue, 22 Dec 2026 06:22:33 +0000</lastBuildDate><managingEditor>花花部落格</managingEditor><ttl>60</ttl><webMaster>花花部落格</webMaster><item><title>docker 部署奇迹openMU服务端与中文客户端</title><link>https://19940816.xyz/post/docker%20-bu-shu-qi-ji-openMU-fu-wu-duan-yu-zhong-wen-ke-hu-duan.html</link><description>
 # 部署服务端
 
 ## ~~检查端口占用~~ 非必须
@@ -293,22 +293,25 @@ mtd write /tmp/uboot.bin FIP&#13;
 # 刷OP&#13;
 &#13;
 按着RESET通电10秒，电脑配置固定IP：192.168.1.X ,进入192.168.1.1 选择你的固件刷入。</description><guid isPermaLink="true">https://19940816.xyz/post/H3C%20NX30Pro-lu-you-qi-shua-openwrt-jiao-cheng.html</guid><pubDate>Mon, 11 Nov 2024 11:12:49 +0000</pubDate></item><item><title>VPS购入后基本常用设置与脚本</title><link>https://19940816.xyz/post/VPS-gou-ru-hou-ji-ben-chang-yong-she-zhi-yu-jiao-ben.html</link><description># VPS测试
-## NodeQuality 首推
+## NodeQuality 大全
 ```
 bash &lt;(curl -sL https://run.NodeQuality.com)
 ```
-
-### 解锁测试（第一步选只跨国平台)
-` bash &lt;(curl -sL Media.Check.Place) `
+## TQ 侧重网络
+```
+bash &lt;(curl -fsSL https://raw.githubusercontent.com/ibsgss/TcpQuality/main/runTcpQuality.sh)
+```
 
 # 基本设置
-## 设置时区
-` timedatectl set-timezone Asia/Shanghai `
 ## 基本软件安装
 ## lrzsz\htop
 ` apt-get update -y &amp;&amp; apt-get install lrzsz -y &amp;&amp; apt-get install htop -y &amp;&amp; apt-get install curl -y &amp;&amp; apt-get install vim -y `
 ## bbr加速
 ` bash &lt;(curl -fsSL https://raw.githubusercontent.com/byJoey/Actions-bbr-v3/main/install.sh) `
+
+&gt; **设置时区** 谨慎加入要在VPS上运行AI工具不推荐
+&gt; ` timedatectl set-timezone Asia/Shanghai `
+
 ## 强烈更改SSH默认端口
 修改默认22为9022
 ```
@@ -332,7 +335,6 @@ sed -i 's/^#Port 22/Port 9022/' /etc/ssh/sshd_config
 `sudo systemctl restart ssh`
 **本机ssh登录VPS时携带生成的私钥即可无需密码**
 
- 
 
 ## 安装ufw防火墙
 `apt install ufw -y`
@@ -362,7 +364,7 @@ ufw allow from 1.1.1.1 to proto tcp any port 22 # 指定tcp协议
 ## 仅允许中国大陆IP访问ssh端口【强烈推荐】
 ` sudo apt install ipset `
 
-授权执行脚本：https://git.19940816.xyz/get_china_ip.sh
+授权执行脚本：[https://git.homwei.icu/get_china_ip.sh](https://git.homwei.icu/get_china_ip.sh)
 
 ```
 # 允许中国大陆 IP 访问你的服务（例如 SSH 端口 22，或者 Web 端口 80/443）

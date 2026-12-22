@@ -8,22 +8,25 @@
     <script async src='https://www.googletagmanager.com/gtag/js?id=G-DXJ1GZ95HT'></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DXJ1GZ95HT');</script>
     <link rel="icon" href="https://avatars.githubusercontent.com/u/19904710?v=4">
 <meta name="description" content="# VPS测试
-## NodeQuality 首推
+## NodeQuality 大全
 ```
 bash <(curl -sL https://run.NodeQuality.com)
 ```
-
-### 解锁测试（第一步选只跨国平台)
-` bash <(curl -sL Media.Check.Place) `
+## TQ 侧重网络
+```
+bash <(curl -fsSL https://raw.githubusercontent.com/ibsgss/TcpQuality/main/runTcpQuality.sh)
+```
 
 # 基本设置
-## 设置时区
-` timedatectl set-timezone Asia/Shanghai `
 ## 基本软件安装
 ## lrzsz\htop
 ` apt-get update -y && apt-get install lrzsz -y && apt-get install htop -y && apt-get install curl -y && apt-get install vim -y `
 ## bbr加速
 ` bash <(curl -fsSL https://raw.githubusercontent.com/byJoey/Actions-bbr-v3/main/install.sh) `
+
+> **设置时区** 谨慎加入要在VPS上运行AI工具不推荐
+> ` timedatectl set-timezone Asia/Shanghai `
+
 ## 强烈更改SSH默认端口
 修改默认22为9022
 ```
@@ -47,7 +50,6 @@ sed -i 's/^#Port 22/Port 9022/' /etc/ssh/sshd_config
 `sudo systemctl restart ssh`
 **本机ssh登录VPS时携带生成的私钥即可无需密码**
 
- 
 
 ## 安装ufw防火墙
 `apt install ufw -y`
@@ -77,7 +79,7 @@ ufw allow from 1.1.1.1 to proto tcp any port 22 # 指定tcp协议
 ## 仅允许中国大陆IP访问ssh端口【强烈推荐】
 ` sudo apt install ipset `
 
-授权执行脚本：https://git.19940816.xyz/get_china_ip.sh
+授权执行脚本：[https://git.homwei.icu/get_china_ip.sh](https://git.homwei.icu/get_china_ip.sh)
 
 ```
 # 允许中国大陆 IP 访问你的服务（例如 SSH 端口 22，或者 Web 端口 80/443）
@@ -90,22 +92,25 @@ iptables -A INPUT -p tcp --dport 22 -j DROP
 搞不定了让AI帮你。">
 <meta property="og:title" content="VPS购入后基本常用设置与脚本">
 <meta property="og:description" content="# VPS测试
-## NodeQuality 首推
+## NodeQuality 大全
 ```
 bash <(curl -sL https://run.NodeQuality.com)
 ```
-
-### 解锁测试（第一步选只跨国平台)
-` bash <(curl -sL Media.Check.Place) `
+## TQ 侧重网络
+```
+bash <(curl -fsSL https://raw.githubusercontent.com/ibsgss/TcpQuality/main/runTcpQuality.sh)
+```
 
 # 基本设置
-## 设置时区
-` timedatectl set-timezone Asia/Shanghai `
 ## 基本软件安装
 ## lrzsz\htop
 ` apt-get update -y && apt-get install lrzsz -y && apt-get install htop -y && apt-get install curl -y && apt-get install vim -y `
 ## bbr加速
 ` bash <(curl -fsSL https://raw.githubusercontent.com/byJoey/Actions-bbr-v3/main/install.sh) `
+
+> **设置时区** 谨慎加入要在VPS上运行AI工具不推荐
+> ` timedatectl set-timezone Asia/Shanghai `
+
 ## 强烈更改SSH默认端口
 修改默认22为9022
 ```
@@ -129,7 +134,6 @@ sed -i 's/^#Port 22/Port 9022/' /etc/ssh/sshd_config
 `sudo systemctl restart ssh`
 **本机ssh登录VPS时携带生成的私钥即可无需密码**
 
- 
 
 ## 安装ufw防火墙
 `apt install ufw -y`
@@ -159,7 +163,7 @@ ufw allow from 1.1.1.1 to proto tcp any port 22 # 指定tcp协议
 ## 仅允许中国大陆IP访问ssh端口【强烈推荐】
 ` sudo apt install ipset `
 
-授权执行脚本：https://git.19940816.xyz/get_china_ip.sh
+授权执行脚本：[https://git.homwei.icu/get_china_ip.sh](https://git.homwei.icu/get_china_ip.sh)
 
 ```
 # 允许中国大陆 IP 访问你的服务（例如 SSH 端口 22，或者 Web 端口 80/443）
@@ -241,19 +245,22 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </div>
     <div id="content">
 <div class="markdown-body" id="postBody"><h1>VPS测试</h1>
-<h2>NodeQuality 首推</h2>
+<h2>NodeQuality 大全</h2>
 <pre class="notranslate"><code class="notranslate">bash &lt;(curl -sL https://run.NodeQuality.com)
 </code></pre>
-<h3>解锁测试（第一步选只跨国平台)</h3>
-<p><code class="notranslate">bash &lt;(curl -sL Media.Check.Place)</code></p>
+<h2>TQ 侧重网络</h2>
+<pre class="notranslate"><code class="notranslate">bash &lt;(curl -fsSL https://raw.githubusercontent.com/ibsgss/TcpQuality/main/runTcpQuality.sh)
+</code></pre>
 <h1>基本设置</h1>
-<h2>设置时区</h2>
-<p><code class="notranslate">timedatectl set-timezone Asia/Shanghai</code></p>
 <h2>基本软件安装</h2>
 <h2>lrzsz\htop</h2>
 <p><code class="notranslate">apt-get update -y &amp;&amp; apt-get install lrzsz -y &amp;&amp; apt-get install htop -y &amp;&amp; apt-get install curl -y &amp;&amp; apt-get install vim -y</code></p>
 <h2>bbr加速</h2>
 <p><code class="notranslate">bash &lt;(curl -fsSL https://raw.githubusercontent.com/byJoey/Actions-bbr-v3/main/install.sh)</code></p>
+<blockquote>
+<p><strong>设置时区</strong> 谨慎加入要在VPS上运行AI工具不推荐<br>
+<code class="notranslate">timedatectl set-timezone Asia/Shanghai</code></p>
+</blockquote>
 <h2>强烈更改SSH默认端口</h2>
 <p>修改默认22为9022</p>
 <pre class="notranslate"><code class="notranslate">sed -i 's/^#Port 22/Port 9022/' /etc/ssh/sshd_config
@@ -300,7 +307,7 @@ ufw allow from 1.1.1.1 to proto tcp any port 22 # 指定tcp协议
 <p><code class="notranslate">wget https://raw.githubusercontent.com/huawuhen/Fail2ban/refs/heads/master/fail2ban.sh &amp;&amp; chmod +x fail2ban.sh &amp;&amp; bash fail2ban.sh</code></p>
 <h2>仅允许中国大陆IP访问ssh端口【强烈推荐】</h2>
 <p><code class="notranslate">sudo apt install ipset</code></p>
-<p>授权执行脚本：<a href="https://git.19940816.xyz/get_china_ip.sh" rel="nofollow">https://git.19940816.xyz/get_china_ip.sh</a></p>
+<p>授权执行脚本：<a href="https://git.homwei.icu/get_china_ip.sh" rel="nofollow">https://git.homwei.icu/get_china_ip.sh</a></p>
 <pre class="notranslate"><code class="notranslate"># 允许中国大陆 IP 访问你的服务（例如 SSH 端口 22，或者 Web 端口 80/443）
 iptables -A INPUT -p tcp --dport 22 -m set --match-set china_ip src -j ACCEPT
 
@@ -310,13 +317,6 @@ iptables -A INPUT -p tcp --dport 22 -j DROP
 </code></pre>
 <p>搞不定了让AI帮你。</p>
 <p>更多vps安全设置<a href="https://linux.do/t/topic/267502" rel="nofollow">linuxdo服务器安全配置</a></p>
-<h2>bash美化（可选）</h2>
-<p>在root目录下以root账户运行<br>
-<code class="notranslate">git clone https://github.com/ohmybash/oh-my-bash.git ~/.oh-my-bash &amp;&amp; cp ~/.oh-my-bash/templates/bashrc.osh-template ~/.bashrc &amp;&amp; source ~/.bashrc</code></p>
-<blockquote>
-<p>卸载<br>
-<code class="notranslate">~/uninstall_oh_my_bash</code></p>
-</blockquote>
 <hr>
 <h2>Docker安装</h2>
 <p><code class="notranslate">curl -fsSL https://get.docker.com  | sh -</code><br>
@@ -343,7 +343,15 @@ iptables -A INPUT -p tcp --dport 22 -j DROP
 <li>推荐Reality<br>
 <code class="notranslate">bash &lt;(curl -fsSL https://raw.githubusercontent.com/cshaizhihao/OU-SB/main/OU-SB.sh)</code></li>
 </ol>
-<p><a href="https://reality-domain-helper.vercel.app/" rel="nofollow">reality目标域名</a></p></div>
+<p><a href="https://reality-domain-helper.vercel.app/" rel="nofollow">reality目标域名</a></p>
+<hr>
+<h3>bash美化（可选）</h3>
+<p>在root目录下以root账户运行<br>
+<code class="notranslate">git clone https://github.com/ohmybash/oh-my-bash.git ~/.oh-my-bash &amp;&amp; cp ~/.oh-my-bash/templates/bashrc.osh-template ~/.bashrc &amp;&amp; source ~/.bashrc</code></p>
+<blockquote>
+<p>卸载<br>
+<code class="notranslate">~/uninstall_oh_my_bash</code></p>
+</blockquote></div>
 <div style="font-size:small;margin-top:8px;float:right;">❤️ 转载文章请注明出处，谢谢！❤️</div>
 
 <button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
